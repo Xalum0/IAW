@@ -84,7 +84,7 @@ def defensa_podcasts(id):
     podcasts = leer_podcasts(buscar="")
     for podcast in podcasts:
         if podcast["id"] == id:
-            return jsonify({"id":podcast["id"], "programa": podcast ["programa"]), 202
+            return jsonify({"id":podcast["id"], "programa": podcast["programa"]), 202
     return jsonify({"error": "No existe ese podcast"}), 404
 
 @app.route("/api/entrar", methods=["POST"])
