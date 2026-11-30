@@ -79,6 +79,14 @@ def existe_podcasts(id):
             return jsonify(podcast)
     return jsonify({"error": "No existe ese podcast"}), 404
 
+@app.route("/api/podcasts/<int:id>/programa", methods=["GET"])
+def defensa_podcasts(id):
+    podcasts = leer_podcasts(buscar="")
+    for podcast in podcasts:
+        if podcast["id"] == id:
+            return jsonify({"id": 2, "programa": "La tertulia del muelle"}), 202
+    return jsonify({"error": "No existe ese podcast"}), 404
+
 @app.route("/api/entrar", methods=["POST"])
 def entrar():
     # 👀 El locutor entra con la contraseña del estudio (LOCUTOR_CLAVE, en radio.env) y se lleva la «pulsera» (UD5, apartado 7).
